@@ -16,10 +16,15 @@ from sodetlib.det_config import DetConfig
 from sodetlib.operations import bias_steps
 from sodetlib.operations.bias_dets import bias_to_rfrac, bias_to_volt_arr
 
+def float_or_none(value):
+    if value.lower() == "none":
+        return None
+    return float(value)
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--rfrac", type=float, default=None)
-    parser.add_argument("--bias-increment", type=float, default=0.1)
+    parser.add_argument("--rfrac", type=float_or_none, default=None)
+    parser.add_argument("--bias-increment", type=float_or_none, default=0.1)
     args = parser.parse_args()
 
     rfrac = args.rfrac
@@ -35,8 +40,8 @@ if __name__ == "__main__":
     # get bias voltage for rfrac
     biases = bias_to_rfrac(S, cfg, rfrac=rfrac, math_only=True)
 
-    # increment biases by twice the bias increment
-    incremented_biases = biases + 2 * bias_increment
+    # run first with bias minus the bias increment
+    incremented_biases = biases - bias_increment
     bias_to_volt_arr(S, cfg, incremented_biases)
 
     # take the first bias step
