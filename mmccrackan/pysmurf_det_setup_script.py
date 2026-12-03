@@ -23,8 +23,19 @@ def float_or_none(value):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--rfrac", type=float_or_none, default=None)
-    parser.add_argument("--bias-increment", type=float_or_none, default=0.1)
+    parser.add_argument(
+        "rfrac",
+        type=float_or_none,
+        nargs="?",
+        default=None,
+    )
+    parser.add_argument(
+        "bias_increment",
+        type=float_or_none,
+        nargs="?",
+        default=0.1,
+    )
+
     args = parser.parse_args()
 
     rfrac = args.rfrac
